@@ -6,7 +6,7 @@ Today I learned what RISC-V is, then wrote a C program and followed it from my P
 1. Goals
 2. Setup
 3. Concepts
-4. Lab 1: Sum of squares on the PC
+4. Lab 1: Sum of 1 to N on the PC
 5. Lab 2: Running it on RISC-V
 6. Lab 3: Reading the assembly
 7. Lab 4: Stepping through with Spike
@@ -49,36 +49,36 @@ There are 32 integer registers, `x0` to `x31`, and `x0` always reads as zero. On
 
 Building on a PC for a RISC-V target is called cross-compilation.
 
-## 4. Lab 1: Sum of squares on the PC
-`squares.c`
+## 4. Lab 1: Sum of 1 to N on the PC
+`sum1ton.c`
 ```c
 #include <stdio.h>
 
 int main() {
-    int i, n = 20, total = 0;
+    int i, n = 5, sum = 0;
     for (i = 1; i <= n; i++)
-        total += i * i;
-    printf("Sum of squares up to %d = %d\n", n, total);
+        sum += i;
+    printf("Sum from 1 to %d is %d\n", n, sum);
     return 0;
 }
 ```
 ```bash
-gcc squares.c -o squares
-./squares
+gcc sum1ton.c
+./a.out
 ```
-Check by formula: n(n+1)(2n+1)/6 gives 2870 for n = 20.
+Check by formula: n(n+1)/2 gives 15 for n = 5.
 
 ![Program](images/day1_code.png)
-![Output for n = 20](images/day1_native.png)
+![Output for n = 5](images/day1_native.png)
 
-Then I changed `n` to 100 and got 338350.
+Then I changed `n` to 100 and got 5050.
 
 ![Output for n = 100](images/day1_n100.png)
 
 ## 5. Lab 2: Running it on RISC-V
 ```bash
-riscv64-unknown-elf-gcc -O1 -mabi=lp64 -march=rv64i -o squares.o squares.c
-spike pk squares.o
+riscv64-unknown-elf-gcc -O1 -mabi=lp64 -march=rv64i -o sum1ton.o sum1ton.c
+spike pk sum1ton.o
 ```
 The result should match the PC, because only the machine code is different.
 
@@ -86,7 +86,7 @@ The result should match the PC, because only the machine code is different.
 
 ## 6. Lab 3: Reading the assembly
 ```bash
-riscv64-unknown-elf-objdump -d squares.o | less
+riscv64-unknown-elf-objdump -d sum1ton.o | less
 ```
 Type `/<main>` inside `less` to jump to `main`. Repeat after compiling with `-Ofast`.
 
@@ -100,7 +100,7 @@ Type `/<main>` inside `less` to jump to `main`. Repeat after compiling with `-Of
 
 ## 7. Lab 4: Stepping through with Spike
 ```bash
-spike -d pk squares.o
+spike -d pk sum1ton.o
 ```
 Replace `ADDRESS` with the first address of `main` from the objdump output.
 ```
