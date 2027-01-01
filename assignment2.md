@@ -85,13 +85,19 @@ Y = (10 - 4) x 33
 Y = 6 x 33  
 **Y = 198 = 16'h00C6**
 
-## 7. Waveform Screenshot
+## 7. Makerchip Simulation Screenshots
 
-> **Insert your own Makerchip screenshots after compiling.** Do not use another student's screenshots.
+### Figure 1: TL-Verilog Source Code
 
-![Makerchip source code and waveform](images/assignment2_waveform.png)
+![TL-Verilog Code](images/assignment2_code.png)
 
-*Figure 1: Makerchip source code and waveform showing the output `$yy = 00c6` when `$valid_out = 1`. Replace the image placeholder with your actual screenshot.*
+### Figure 2: Simulation Waveform
+
+![Simulation Waveform](images/assignment2_waveform.png)
+
+### Figure 3: Pipeline Diagram
+
+![Pipeline Diagram](images/assignment2_diagram.png)
 
 ## 8. Waveform Theory and Expected Results
 
