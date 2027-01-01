@@ -95,8 +95,8 @@ Type `/<main>` inside `less` to jump to `main`. Repeat after compiling with `-Of
 
 | Level | Instructions in main | Is there still a loop? |
 | --- | --- | --- |
-| -O1 | | |
-| -Ofast | | |
+| -O1 | 15 | Yes |
+| -Ofast | 12 | No |
 
 ## 7. Lab 4: Stepping through with Spike
 ```bash
